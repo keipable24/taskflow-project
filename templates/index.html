@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Tambah task</h2>
+<form method="post" action="{{ url_for('create_task') }}">
+  <label>Judul <input name="title" required maxlength="100"></label>
+  <label>Deskripsi <textarea name="description"></textarea></label>
+  <label>Prioritas
+    <select name="priority">
+      <option value="low">Rendah</option>
+      <option value="medium" selected>Sedang</option>
+      <option value="high">Tinggi</option>
+    </select>
+  </label>
+  <button>Tambah task</button>
+</form>
+<h2>Daftar task</h2>
+<nav aria-label="Filter status">
+{% for value, label in [('all','Semua'), ('pending','Belum selesai'), ('completed','Selesai')] %}
+  <a href="{{ url_for('index', status=value) }}">{{ label }}</a>
+{% endfor %}
+</nav>
+{% for task in tasks %}
+<article>
+  <h3>{{ task.title }}</h3>
+  <p>{{ task.description }}</p>
+  <p>Prioritas: {{ task.priority }} | {{ 'Selesai' if task.completed else 'Belum selesai' }}</p>
+  <form method="post" action="{{ url_for('toggle_task', task_id=task.id) }}">
+    <button>{{ 'Batalkan' if task.completed else 'Selesaikan' }}</button>
+  </form>
+  <form method="post" action="{{ url_for('delete_task', task_id=task.id) }}"
+        onsubmit="return confirm('Hapus task ini?')">
+    <button>Hapus</button>
+  </form>
+</article>
+{% else %}
+<p>Belum ada task untuk filter ini.</p>
+{% endfor %}
+{% endblock %}
