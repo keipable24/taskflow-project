@@ -30,3 +30,7 @@ test route memakai database sementara.
 ## CI
 GitHub Actions menjalankan pytest pada push ke branch yang ditentukan
 dan pull request menuju main. Bukti eksekusi harus diambil dari run aktual.
+## Fitur TaskFlow
+- Menambahkan tugas
+- Mengelola status tugas
+- Pengujian otomatis menggunakan pytest dan GitHub Actions
